@@ -1,9 +1,26 @@
-import Link from "next/link";
+import LikeButton from "./_components/like-button";
 
-export default function Page() {
-  return (
-    <div>
-      <h1>Home Page</h1>
-    </div>
-  )
+function Header(props: { title: string; }) {
+    return <h1>{
+        props.title ? `Cool ${props.title}` : 'Vinz'
+    }</h1>;
+}
+
+export default function HomePage() {
+    const names = ["Vinz", "Grace"];
+
+    return (
+        <div>
+            <Header title="Vinz" />
+            <Header title="" />
+
+            <ul>
+                {names.map((name) => (
+                    <li key={name}>{name}</li>
+                ))}
+            </ul>
+
+            <LikeButton/>
+        </div>
+    );
 }
